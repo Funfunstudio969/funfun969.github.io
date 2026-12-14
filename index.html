@@ -1,0 +1,93 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>研三模拟器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e3def7 radial-gradient(#c6bee3 1px,transparent 1px) 0 0/16px 16px;color:#292441;font:16px system-ui,sans-serif}main{max-width:920px;margin:4vh auto;padding:16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:clamp(24px,5vw,40px);letter-spacing:2px;margin:0;text-shadow:2px 3px white}header{margin-bottom:18px}button,article,dialog,.tag{border:3px solid #292441;border-radius:10px;box-shadow:0 4px #292441;background:#fff9e9;color:inherit}button{font:bold 16px system-ui;padding:10px 14px;cursor:pointer}button:hover{filter:brightness(1.055);transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:none}article{overflow:hidden}.scene{position:relative;background:#383552}canvas{width:100%;display:block;image-rendering:pixelated}.tag{position:absolute;top:12px;left:12px;padding:5px 12px;background:#ffda79;font-weight:900;box-shadow:0 2px #292441;font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:16px 24px;background:#eee9ff;border-block:3px solid}.row{font-size:14px;font-weight:bold}aside{border:2px solid;border-radius:4px;background:white;margin-top:6px;overflow:hidden}i{display:block;height:10px;transition:width .3s}section{padding:20px 25px 24px}strong{background:#453d68;color:white;padding:4px 12px;border-radius:5px;font-size:15px}p{line-height:1.65;margin:14px 0 18px;font-size:18px}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}nav button{background:#ded3ff}nav button:first-child{background:#ffda79}nav button:nth-child(3){background:#ade5ce}small{display:block;font-weight:500;font-size:13px;margin-top:3px}footer{text-align:center;font-size:13px;margin-top:18px;color:#585076}dialog{width:min(420px,92%);padding:22px;color:#292441}dialog::backdrop{background:#211b43aa}dialog div{padding:7px;border-bottom:1px dashed #beb4d9}dialog button{margin-top:14px}h2{margin-top:0}@media(max-width:600px){main{margin:0 auto;padding:12px}header button,.tag{font-size:12px;padding:5px}.stats,section{padding:14px}.row{font-size:12px;gap:2px}p{font-size:16px}button{padding:9px 4px;font-size:14px}.tag{top:5px;left:5px}canvas{height:185px;object-fit:cover}small{font-size:11px}}
+.stats{row-gap:13px}.row b{white-space:nowrap}nav button:disabled{opacity:.55;cursor:default;transform:none}footer{line-height:1.8}@media(max-width:480px){.stats{column-gap:3%}.row{font-size:11px}header{gap:4px}h1{letter-spacing:0}section p{margin:10px 0}}
+</style>
+<main><header><h1>研三模拟器</h1><button id=album onclick="gallery()"></button></header><article><div class=scene><canvas width=320 height=94></canvas><div class=tag id=day></div></div><div class=stats id=stats></div><section><strong id=who></strong><p id=story></p><nav id=options></nav></section></article><footer>实验达标才能写论文 · 好感低于 25 可能卡签字，达到 70 天天有杂活<br>健康 ≤ 20 次日强制休息 · 心态归零出局 · 自动存档</footer></main><dialog id=book></dialog>
+<script>
+const $=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d'),ink='#211e3b',light='#ffe39e'
+function r(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function box(x,y,w,h,c){r(x-1,y-1,w+2,h+2,ink);r(x,y,w,h,c)}
+function draw(){
+let t=Math.floor(Date.now()/160)
+r(0,0,320,94,'#655884')
+for(let x=0;x<320;x+=8)r(x,0,1,94,'#5c527c')
+box(45,0,152,68,'#9685cf')
+for(let j=0;j<6;j++)r(46,1+j*9,150,9,['#383978','#484989','#635dab','#8a77be','#c493c3','#ffbda6'][j])
+for(let j=-7;j<=7;j++)r(104-Math.floor(Math.sqrt(55-j*j)),16+j,2*Math.floor(Math.sqrt(55-j*j)),1,light)
+for(let j=0;j<27;j++)r(48+j*31%145,j*17%30,1,1,'#fff')
+for(let j=0;j<12;j++){let x=46+j*12,y=28+j*23%24;r(x,y,13,65-y,'#333767');for(let k=y+3;k<63;k+=6)for(let a=2;a<12;a+=4)r(x+a,k,2,3,(a*k+j)%5<2?light:'#595b96')}
+for(let j=0;j<60;j++)r(46+j*43%149,(t*3+j*17)%62,1,3,'#cecaff66')
+for(let x of [46,82,121,161,194])r(x,0,3,68,ink)
+r(46,25,149,2,ink);box(42,65,158,4,'#b4a2c9')
+for(let y of [18,48]){for(let j=0;j<8;j++)box(247+j*7,y-j*7%9,5,16+j*7%9,['#c38396','#8db5b3','#dfaa79'][j%3]);box(241,y+16,70,4,'#352c51')}
+for(let x of [208,223])box(x,14+x%5,11,12,x==208?'#ffcc86':'#efa4ae')
+r(0,80,320,14,'#764456');box(0,77,320,5,'#e59872')
+for(let j=0;j<6;j++)box(56+j%3,74-j*4,32,3,j%2?'#eee1bd':'#ab93d2')
+box(110,54,33,24,'#493a62');box(123,48,32,26,'#9583b6')
+let skin='#ffcfac'
+box(120,28,33,27,'#302642');box(125,34,32,25,skin);r(123,30,27,10,ink);r(121,32,10,17,ink);r(117,36,10,20,ink);r(114,39,6,13,'#433052');r(130,25,15,6,ink);r(135,22,3,6,ink);r(131,32,12,2,'#614965')
+for(let x of [136,150]){r(x,45,4,t%24?3:1,ink);r(x,49,5,2,'#dd958e')}
+r(144,54,4,1,ink);box(132,66,23,9,'#ac98d8');box(154,70,10,5,skin)
+box(160,74,44,2,'#9685c4');box(186,61,5,13,'#494662');box(173,37,43,29,'#312e54');r(176,40,37,22,'#91d4da');r(178,42,33,18,'#e6fff0')
+for(let j=0;j<5;j++)r(181,44+j*3,8+(j*7)%21,1,'#7898b1')
+box(222,65,5,7,'#fbba94');box(226,62,11,14,'#ff9979');for(let j=0;j<3;j++)r(229+(t+j)%3,58-j*4,2,3,'#fff8')
+box(260,65,23,11,'#edaf69');r(260,60,5,7,'#edaf69');r(278,60,5,7,'#edaf69');for(let x of [265,276])r(x,70,3,1,ink);r(283,72,10,4,'#edaf69');r(291,68+t%3,4,6,'#edaf69')
+}
+draw();setInterval(draw,160)
+const ends=[
+['人形免打扰','手机震了一下。你也震了一下。从此每逢组会，你都会自动切换到飞行模式。','心态归零'],
+['师门大管家','毕业照里你站在导师和师母中间。背面写着「我家最靠谱的成年人」。','接下 5 次杂活'],
+['猫的编外导师','橘猫把你叼回了窝。次日，你在它的论文《人类投喂行为研究》中喜获共同一作。','摸鱼 5 天'],
+['全聚德荣誉店长','集齐求职、国内、海外三封拒信后，你召唤出一只烤鸭。它说，店长，明天早班。','三条路都碰壁，且没交论文'],
+['研四体验卡','系统提示学籍续费成功。你看着新来的研一，熟练地说出「我们组平时挺自由的」。','错过送审'],
+['上岸，朝九晚五','入职第一天，领导说今天早点走。你下意识问，晚上九点可以吗？领导沉默了。','带着工作录用函毕业'],
+['博一模拟器','你换了校区、工位和导师。新群第一条消息是「谁顺路帮我取个快递？」','国内读博'],
+['跨时区组会','你终于出国了。旧导师说，太好了，以后凌晨两点的国际会议就交给你了。','海外读博'],
+['自由人','答辩结束，你把组群折叠，买了一桶浅绿色墙漆。今天只需要决定先刷哪面墙。','空手毕业'],
+['拒信博物馆','论文顺利通过。你把三封拒信装裱起来，展览开幕当天，三家单位都来问能不能免门票。','三条路都碰壁后毕业'],
+['已读乱回','你给导师发了一个「收到」，给师母发了一个「收到」。现在他们俩都以为对方去干了。你安稳睡到了中午。','连续拒绝 5 次杂活']]
+ends.push(['导师独立了','第五次被拒后，导师终于学会了打印、报销和取快递。师母也学会了自己抢票。恭喜你，成功培养了两名具有基本生活自理能力的成年人。获得成就「反向育人」。','连拒五次，发自理指南'],['签字笔没水了','导师说下学期一定给你签。你从抽屉里掏出十二支笔，他沉默片刻，说他下学期才有手。','论文完成，但好感太低被卡签字'])
+const extras=['我看你最近挺能干的，帮我把办公室的绿萝搬去晒太阳。记得四点接回来。','周末家里没人，你帮我遛一下扫地机器人。','签字笔没水了，帮我跑一趟文具店，挑一支有学术气息的。']
+const events=[['导师','在吗？帮我把这袋发票按日期贴一下。很快的，就从前年开始。'],['师母','听你导师说你今天在学校？顺路去城西帮我取个快递吧。我家在城东。'],['导师','明早组会，帮我做一下报告。题目你先想，我明天听。'],['师母','家长会我俩都没空，你去一趟。孩子认得你，上回给他做手工那个。'],['导师','上次的发票被退了，财务说要按金额贴。你还记得哪张是哪年的吧？'],['师母','帮我抢一下演唱会门票。你们做科研的，手速应该很快吧？'],['导师','学院要统计大家每周花多少时间填表，你帮忙做张表发下去。']]
+const paths=['找工作','国内申博','海外申博'],fails=[['简历通过了！HR 又看了一眼，说这个硕士岗已经招到博士了。','终面没过。面试官建议你多积累两年应届生经验。'],['老师说很欣赏你，可惜今年唯一的名额去年就给出去了。','笔试第一。复试时老师问，你怎么没提前来组里实习两年？'],['邮件开头是 We regret。你已经能靠预览前八个字母完成阅读理解了。','导师很想要你，奖学金委员会很想把钱给别人。']]
+let g,seen=[]
+function fresh(){g={d:1,h:100,f:55,x:0,need:3,m:85,p:0,c:0,no:0,nap:0,a:[0,0,0],offer:[],phase:'event',e:-1};render()}
+function save(){try{localStorage.gradHard=JSON.stringify([g,seen])}catch{}}
+function gallery(){$('book').innerHTML='<h2>结局图鉴 · '+seen.length+' / '+ends.length+'</h2>'+ends.map(([n,b,h],i)=>'<div>'+(seen.includes(i)?n:'？ '+h)+'</div>').join('')+'<button onclick="this.parentNode.close()">继续游戏</button>';$('book').showModal()}
+function show(w,s,items){$('who').textContent=w;$('story').textContent=s;$('options').replaceChildren();for(let [n,h,f] of items){let b=document.createElement('button');b.innerHTML=n+(h?'<small>'+h+'</small>':'');b.disabled=!f;b.onclick=f;$('options').append(b)}}
+function end(i){g.e=i;if(!seen.includes(i))seen.push(i);render()}
+function result(s,m,p=0){g.m=Math.min(100,Math.max(0,g.m+m));g.p=Math.min(100,g.p+p);g.msg=s;g.phase='result';render()}
+function favor(v){g.f=Math.max(0,Math.min(100,g.f+v))}
+function experiment(night){
+g.x++;g.h=Math.max(0,g.h-(night?32:8));favor(4)
+let msg=['终于做出一张能看的图。','第二张图也有了。你把文件备份了三次。','你刚说完「最后一组」，身后就传来脚步声。','补完了。你走出实验室时，门禁亲切地说，早上好。','你关掉电脑，拔掉网线，防止导师再产生灵感。'][g.x-1]
+if(g.need<5&&Math.random()<(g.d<=5?.48:.25)){
+g.need++;msg+=' 导师：「这个结果很有意思啊，我觉得可以再补一个'+(g.need===4?'动物实验':'长期随访')+'。」实验要求 +1。距盲审还剩 '+(14-g.d)+' 天。'}
+if(night){g.p+=20;msg+=' 凌晨三点，你顺手又写了 20% 的论文。'}
+if(g.h<=20&&g.d<14)msg+=' 明天强制休息。'
+result(msg,night?-15:-6)}
+function next(){if(!g.m)return end(0);if(g.c>=5)return end(1);if(g.nap>=5)return end(2);
+if(g.d===14){let all=g.a.every(Boolean);if(g.p<100||g.x<g.need)return end(all?3:4);if(g.f<25&&Math.random()<.75)return end(12);if(!g.offer.length)return end(all?9:8);g.phase='choose'}
+else{g.d++;if(g.h<=20){g.h=Math.min(100,g.h+55);return result('闹钟响了七轮。你睡到了晚饭，梦里还在给导师回「好的」。强制休息一天，健康 +55，心态 +20。',20)}
+g.phase=g.d%2||g.f>=70?'event':'act'}render()}
+function apply(i){let n=++g.a[i];if(n===3||n===2&&Math.random()<.45){g.offer.push(i);result(['HR 发来了正式录用函。你反复确认了三次，工作地点真的离家只有两站。','新导师发来拟录取通知，你在群里看见了七个活着的师兄师姐。','全奖录取！你把邮件翻到底，确认没有 unfortunately。'][i],20)}else result(fails[i][n-1],-10)}
+function render(){
+save();$('album').textContent='★ 结局图鉴 '+seen.length+'/'+ends.length;$('day').textContent='DAY '+String(g.d).padStart(2,'0')+' / 14'
+$('stats').innerHTML=[['心态',g.m,100,'#f78e99'],['论文',g.p,100,'#62c6ac'],['健康',g.h,100,'#87b5ff'],['导师好感',g.f,100,'#c295ff'],['实验',g.x,g.need,'#ffad63'],['杂活',g.c,5,'#ffbc56']].map(([n,v,max,c])=>'<div><div class=row>'+n+'<b>'+v+(max<100?'/'+max:'%')+'</b></div><aside><i style="width:'+v/max*100+'%;background:'+c+'"></i></aside></div>').join('')
+let act=()=>{g.phase='act';render()}
+if(g.e>=0)return show('结局 #'+(g.e+1)+'　'+ends[g.e][0],ends[g.e][1],[['再读一次研三','',fresh],['查看图鉴','',gallery]])
+if(g.phase==='event'){let [w,s]=g.d%2?events[(g.d-1)/2]:['导师 · 好感过高',extras[(g.d/2)%3]];return show(w+'　·　微信消息',s,[['好的老师！','好感 +18 · 心态 −8 · 一天',()=>{g.c++;favor(18);g.no=0;result(g.d%2?['贴到最后一张，你发现是导师买胶水的发票。','你走了两万步。快递里是个计步器。','导师给封面加了自己的名字。','班主任说，你比上次来的那个研究生稳重。','财务说刚换了规定，还是按日期。','抢到了。师母说她想坐隔壁区。','表格统计耗时一栏填不下了。'][ (g.d-1)/2 ]:'导师发来一个大拇指。五分钟后，他把你的微信推给了全家。',-8)}],['今天实在没空','好感 −9 · 仍可行动',()=>{favor(-9);g.no++;if(g.no===5){g.no=0;g.phase='meme';render()}else act()}]])}
+if(g.phase==='meme')return show('微信消息','你已经连续拒绝了五次。接下来怎么回？',[['发送生活自理指南','触发隐藏结局',()=>end(11)],['开启自动回复','触发隐藏结局',()=>end(10)],['继续手动回复','回到工位',act]])
+if(g.phase==='result')return show('今日小结',g.msg,[[g.d===14?'查看结局':'继续  ▶','',next]])
+if(g.phase==='choose')return show('送审通过','你拿到了毕业证。接下来想去哪儿？',g.offer.map(i=>[paths[i],'接受录取',()=>end(5+i)]))
+if(g.phase==='apply')return show('申请系统','每条路线最多投三次。已拿到的录取可以保留到毕业。',[...paths.flatMap((n,i)=>g.offer.includes(i)?[]:[[n,'已拒 '+g.a[i]+' 次',()=>apply(i)]]),['返回','不消耗时间',act]])
+let lab=g.x<g.need
+show('工位　·　今日行动','距盲审还有 '+(15-g.d)+' 天（含今天）。'+(lab?'还差 '+(g.need-g.x)+' 项实验。白天做完才能专心写，熬夜可以边做边写。':g.p===100?'论文已完成，等导师签字。':'实验达标！趁导师还没想出新点子，赶紧写。')+(g.f<25?' 好感告急，考虑汇报进度。':''),[
+...(lab?[['做实验','健康 −8 · 心态 −6 · 好感 +4',()=>experiment(false)],['熬夜做实验并写作','论文 +20% · 健康 −32 · 心态 −15',()=>experiment(true)]]:g.p<100?[['写论文','进度 +20% · 心态 −8',()=>result(['写完绪论。该领域亟待进一步研究。','写完方法。Word 把所有的 μ 都标成了拼写错误。','图排好了。插入一行字，图去了下一页。','讨论写完了。最大的局限性是你快毕业了。','最终版_真的最终版_这次别改了.pdf 已生成。'][g.p/20],-8,20)],['熬夜赶稿','最多 +40% · 健康 −35 · 心态 −18',()=>{g.h=Math.max(0,g.h-35);result('你写完两节，发现致谢开头写的是「首先感谢咖啡」。'+(g.h<=20&&g.d<14?'明天强制休息。':''),-18,40)}]]:[]),
+...(g.offer.length<3?[['投简历 / 申博','已拿到 '+g.offer.length+' 份录取',()=>{g.phase='apply';render()}]]:[]),
+['汇报进度','好感 +24 · 心态 −5',()=>{favor(24);result('导师终于看见了你的论文。他说排版不错，原来他只打开了封面。',-5)}],
+['摸鱼撸猫','心态 +30 · 已摸鱼 '+g.nap+' 天',()=>{g.nap++;result('猫踩着键盘给导师回了一串「。。。。」。导师撤回了一条消息。',30)}],
+['早点回家','心态 +20 · 健康 +40',()=>{g.h=Math.min(100,g.h+40);result('回家路上买了烤红薯。原来学校门口的晚霞是粉色的。',20)}]])}
+try{[g,seen]=JSON.parse(localStorage.gradHard);render()}catch{try{seen=JSON.parse(localStorage.grad14)[1]}catch{}fresh()}
+</script></html>
